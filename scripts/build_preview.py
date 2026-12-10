@@ -169,7 +169,7 @@ TEMPLATE = """<title>Anteprima profilo GitHub</title>
       <div class="card">
         <h3>hero.svg</h3>
         <p>Campo di 44×5 glifi, nessun nome scritto. Onda di opacità sfalsata, ciclo unico di 4 s.</p>
-        <span class="val">1200 × 180</span>
+        <span class="val">{hero_size}</span>
       </div>
       <div class="card">
         <h3>proof.svg</h3>
@@ -247,12 +247,15 @@ def readme_html() -> str:
 def dims(name: str) -> str:
     svg = (ASSETS / f"{name}.svg").read_text()
     m = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg)
+    if not m:
+        raise SystemExit(f"{name}.svg: no integer viewBox found")
     return f"{m.group(1)} × {m.group(2)}"
 
 
 def main() -> None:
     cards = sorted(ASSETS.glob("repo-*.svg"))
     page = (TEMPLATE.replace("{readme}", readme_html())
+            .replace("{hero_size}", dims("hero"))
             .replace("{proof_size}", dims("proof"))
             .replace("{card_size}", dims(cards[0].stem))
             .replace("{card_count}", str(len(cards))))

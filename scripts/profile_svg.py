@@ -24,7 +24,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOWCASES = Path(os.environ.get("SHOWCASES", ROOT.parent.parent / "data/showcases"))
+SHOWCASES = Path(os.environ.get("SHOWCASES") or ROOT.parent.parent / "data/showcases")
 
 REPOS = [
     ("unofficial-jsoup-go", "jhy/jsoup"),
@@ -149,7 +149,7 @@ def runs_note(repos: list[dict]) -> str:
     counts = {r["runs"] for r in repos}
     if len(counts) == 1:
         return f"over {counts.pop()} runs after warmup"
-    return "over " + ", ".join(str(r["runs"]) for r in repos) + " runs after warmup"
+    return f"over {min(counts)}-{max(counts)} runs after warmup"
 
 
 def num(value: float) -> str:
@@ -164,7 +164,7 @@ def proof_svg(repos: list[dict]) -> str:
     top = 108
     row_h = 48
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Corpus parity and median speedup for the four ports">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Case count and median speedup for the four ports">',
         MEDIA,
         f'<rect width="{width}" height="{height}" fill="{BG}"/>',
         f'<text x="{label_x}" y="40" font-family="{SANS}" font-size="20" font-weight="600" fill="{INK}">Four upstreams, frozen corpora</text>',
@@ -226,7 +226,7 @@ Independent Go ports of production libraries, verified byte-for-byte against the
 
 <img src="assets/hero.svg?v={version(svgs["hero"])}" width="1200" alt="Animated glyph field">
 
-<img src="assets/proof.svg?v={version(svgs["proof"])}" width="1200" alt="Corpus parity and median speedup for the four ports">
+<img src="assets/proof.svg?v={version(svgs["proof"])}" width="1200" alt="Case count and median speedup for the four ports">
 
 {cards}
 """

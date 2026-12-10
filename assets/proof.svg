@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 352" width="1200" height="352" role="img" aria-label="Corpus parity and median speedup for the four ports">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 352" width="1200" height="352" role="img" aria-label="Case count and median speedup for the four ports">
 <style>
 @media (prefers-reduced-motion: no-preference) {
   .w { animation: wave 4s ease-in-out infinite; }
