@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 352" width="1200" height="352" role="img" aria-label="Corpus parity and median speedup for the four ports">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .w { animation: wave 4s ease-in-out infinite; }
+  @keyframes wave { 0%, 100% { opacity: .14 } 50% { opacity: .92 } }
+  .b { animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scaleX(1) } 50% { transform: scaleX(.982) } }
+}
+</style>
+<rect width="1200" height="352" fill="#ffffff"/>
+<text x="28" y="40" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#191919">Four upstreams, byte-for-byte parity</text>
+<text x="28" y="62" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#666666">Median speedup over 20 runs after warmup · wall clock per process run, or in-process loop where recorded</text>
+<line x1="250.0" y1="90" x2="250.0" y2="286" stroke="#e8e8e8" stroke-width="1"/>
+<text x="250.0" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#666666" text-anchor="middle">0×</text>
+<line x1="394.3" y1="90" x2="394.3" y2="286" stroke="#e8e8e8" stroke-width="1"/>
+<text x="394.3" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#666666" text-anchor="middle">5×</text>
+<line x1="538.7" y1="90" x2="538.7" y2="286" stroke="#e8e8e8" stroke-width="1"/>
+<text x="538.7" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#666666" text-anchor="middle">10×</text>
+<line x1="683.0" y1="90" x2="683.0" y2="286" stroke="#e8e8e8" stroke-width="1"/>
+<text x="683.0" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#666666" text-anchor="middle">15×</text>
+<line x1="827.3" y1="90" x2="827.3" y2="286" stroke="#e8e8e8" stroke-width="1"/>
+<text x="827.3" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#666666" text-anchor="middle">20×</text>
+<line x1="971.7" y1="90" x2="971.7" y2="286" stroke="#e8e8e8" stroke-width="1"/>
+<text x="971.7" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#666666" text-anchor="middle">25×</text>
+<line x1="1116.0" y1="90" x2="1116.0" y2="286" stroke="#e8e8e8" stroke-width="1"/>
+<text x="1116.0" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#666666" text-anchor="middle">30×</text>
+<text x="28" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#191919">jsoup</text>
+<text x="28" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#666666">jhy/jsoup · wall</text>
+<g class="b" style="transform-origin:250px 0">
+<rect x="250" y="104" width="793.8" height="16" rx="4" fill="#257de0"/>
+</g>
+<text x="1053.8" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#191919">27.5×</text>
+<text x="1172" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#191919" text-anchor="end">91/91</text>
+<text x="28" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#191919">calcom-slots</text>
+<text x="28" y="182" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#666666">calcom/cal.com · loop</text>
+<g class="b" style="transform-origin:250px 0">
+<rect x="250" y="152" width="385.1" height="16" rx="4" fill="#257de0"/>
+</g>
+<text x="645.1" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#191919">13.34×</text>
+<text x="1172" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#191919" text-anchor="end">12/12</text>
+<text x="28" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#191919">zulip-markdown</text>
+<text x="28" y="230" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#666666">zulip/zulip · loop</text>
+<g class="b" style="transform-origin:250px 0">
+<rect x="250" y="200" width="140.6" height="16" rx="4" fill="#257de0"/>
+</g>
+<text x="400.6" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#191919">4.87×</text>
+<text x="1172" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#191919" text-anchor="end">6/6</text>
+<text x="28" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#191919">appwrite-query</text>
+<text x="28" y="278" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#666666">appwrite/sdk-for-php · loop</text>
+<g class="b" style="transform-origin:250px 0">
+<rect x="250" y="248" width="40.4" height="16" rx="4" fill="#257de0"/>
+</g>
+<text x="300.4" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#191919">1.4×</text>
+<text x="1172" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#191919" text-anchor="end">97/97</text>
+<line x1="250" y1="286" x2="1116" y2="286" stroke="#cccccc" stroke-width="1"/>
+<text x="28" y="338" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#666666">Source: bench/PUBLIC.json and verify.sh in each repository · charts regenerate from bench/evidence/results.json</text>
+</svg>
