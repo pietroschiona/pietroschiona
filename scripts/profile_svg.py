@@ -17,13 +17,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOWCASES = Path("/home/pietro/abstraction-lab/data/showcases")
+SHOWCASES = Path(os.environ.get("SHOWCASES", ROOT.parent.parent / "data/showcases"))
 
 REPOS = [
     ("unofficial-jsoup-go", "jhy/jsoup"),
@@ -62,6 +63,9 @@ def esc(text: str) -> str:
 
 def load_repo(name: str, upstream: str) -> dict:
     repo = SHOWCASES / name
+    if not repo.is_dir():
+        raise DataError(f"{name}: not found under {SHOWCASES} "
+                        "(set SHOWCASES to the showcase checkout)")
     public = json.loads((repo / "bench/PUBLIC.json").read_text())
     verify = (repo / "verify.sh").read_text()
     m = re.search(r"^EXPECTED_CASES=(\d+)$", verify, re.M)
@@ -133,15 +137,19 @@ def hero_svg() -> str:
 
 
 def nice_axis(maximum: float) -> tuple[float, list[float]]:
-    for limit in (1, 2, 5, 10, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 300, 500):
+    for limit, step in ((5, 1), (10, 2), (20, 5), (25, 5), (30, 5), (40, 10),
+                        (50, 10), (60, 10), (100, 20), (150, 25), (200, 50),
+                        (300, 50), (500, 100)):
         if limit >= maximum:
-            step = limit / 6 if limit <= 30 else limit / 5
-            if limit <= 30:
-                ticks = [limit / 6 * i for i in range(7)]
-            else:
-                ticks = [limit / 5 * i for i in range(6)]
-            return float(limit), ticks
+            return float(limit), [float(t) for t in range(0, limit + 1, step)]
     raise DataError(f"no axis for {maximum}")
+
+
+def runs_note(repos: list[dict]) -> str:
+    counts = {r["runs"] for r in repos}
+    if len(counts) == 1:
+        return f"over {counts.pop()} runs after warmup"
+    return "over " + ", ".join(str(r["runs"]) for r in repos) + " runs after warmup"
 
 
 def num(value: float) -> str:
@@ -159,8 +167,8 @@ def proof_svg(repos: list[dict]) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Corpus parity and median speedup for the four ports">',
         MEDIA,
         f'<rect width="{width}" height="{height}" fill="{BG}"/>',
-        f'<text x="{label_x}" y="40" font-family="{SANS}" font-size="20" font-weight="600" fill="{INK}">Four upstreams, byte-for-byte parity</text>',
-        f'<text x="{label_x}" y="62" font-family="{SANS}" font-size="12" fill="{MUTED}">Median speedup over {repos[0]["runs"]} runs after warmup · wall clock per process run, or in-process loop where recorded</text>',
+        f'<text x="{label_x}" y="40" font-family="{SANS}" font-size="20" font-weight="600" fill="{INK}">Four upstreams, frozen corpora</text>',
+        f'<text x="{label_x}" y="62" font-family="{SANS}" font-size="12" fill="{MUTED}">Cases pinned in verify.sh · median speedup {runs_note(repos)} from bench/PUBLIC.json</text>',
     ]
     for i, t in enumerate(ticks):
         x = plot_x + plot_w * t / maximum
@@ -176,9 +184,9 @@ def proof_svg(repos: list[dict]) -> str:
         parts.append(f'<rect x="{plot_x}" y="{y - 4}" width="{bw:.1f}" height="16" rx="4" fill="{BLUE}"/>')
         parts.append("</g>")
         parts.append(f'<text x="{plot_x + bw + 10:.1f}" y="{y + 8}" font-family="{MONO}" font-size="14" font-weight="600" fill="{INK}">{num(repo["median"])}×</text>')
-        parts.append(f'<text x="{width - label_x}" y="{y + 8}" font-family="{MONO}" font-size="13" fill="{INK}" text-anchor="end">{repo["cases"]}/{repo["cases"]}</text>')
+        parts.append(f'<text x="{width - label_x}" y="{y + 8}" font-family="{MONO}" font-size="13" fill="{INK}" text-anchor="end">{repo["cases"]} cases</text>')
     parts.append(f'<line x1="{plot_x}" y1="{top + row_h * len(repos) - 14}" x2="{plot_x + plot_w}" y2="{top + row_h * len(repos) - 14}" stroke="{AXIS}" stroke-width="1"/>')
-    parts.append(f'<text x="{label_x}" y="{height - 14}" font-family="{SANS}" font-size="11" fill="{MUTED}">Source: bench/PUBLIC.json and verify.sh in each repository · charts regenerate from bench/evidence/results.json</text>')
+    parts.append(f'<text x="{label_x}" y="{height - 14}" font-family="{SANS}" font-size="11" fill="{MUTED}">Source: bench/PUBLIC.json and verify.sh in each repository · every figure is generated, never hand-edited</text>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
@@ -186,13 +194,13 @@ def proof_svg(repos: list[dict]) -> str:
 def card_svg(repo: dict) -> str:
     width, height = 560, 150
     body = field(8, 3, 452, 34, 13, 18, 0.06)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{esc(repo["name"])}: {repo["cases"]}/{repo["cases"]} cases, {num(repo["median"])}x median">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{esc(repo["name"])}: {repo["cases"]} corpus cases, {num(repo["median"])}x median">
 {MEDIA}
 <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" fill="{BG}" stroke="{GRID}"/>
 <text x="24" y="40" font-family="{MONO}" font-size="17" font-weight="600" fill="{INK}">{esc(repo["name"])}</text>
 <text x="24" y="62" font-family="{SANS}" font-size="12" fill="{MUTED}">{esc(repo["upstream"])}</text>
 <text x="24" y="92" font-family="{SANS}" font-size="11" fill="{MUTED}">corpus cases</text>
-<text x="24" y="122" font-family="{MONO}" font-size="28" font-weight="600" fill="{INK}">{repo["cases"]}/{repo["cases"]}</text>
+<text x="24" y="122" font-family="{MONO}" font-size="28" font-weight="600" fill="{INK}">{repo["cases"]}</text>
 <text x="220" y="92" font-family="{SANS}" font-size="11" fill="{MUTED}">median speedup</text>
 <text x="220" y="122" font-family="{MONO}" font-size="28" font-weight="600" fill="{BLUE}">{num(repo["median"])}×</text>
 {body}

@@ -174,12 +174,12 @@ TEMPLATE = """<title>Anteprima profilo GitHub</title>
       <div class="card">
         <h3>proof.svg</h3>
         <p>Quattro righe: casi di corpus e mediana di velocità, con la stessa scala per tutti.</p>
-        <span class="val">1200 × 316 · dati dai repo</span>
+        <span class="val">{proof_size} · dati dai repo</span>
       </div>
       <div class="card">
         <h3>repo-*.svg</h3>
         <p>Una card per repository: casi, mediana, upstream. Link alla repo.</p>
-        <span class="val">560 × 150 × 4</span>
+        <span class="val">{card_size} × {card_count}</span>
       </div>
     </div>
   </section>
@@ -244,8 +244,18 @@ def readme_html() -> str:
     return "\n        ".join(out)
 
 
+def dims(name: str) -> str:
+    svg = (ASSETS / f"{name}.svg").read_text()
+    m = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg)
+    return f"{m.group(1)} × {m.group(2)}"
+
+
 def main() -> None:
-    page = TEMPLATE.replace("{readme}", readme_html())
+    cards = sorted(ASSETS.glob("repo-*.svg"))
+    page = (TEMPLATE.replace("{readme}", readme_html())
+            .replace("{proof_size}", dims("proof"))
+            .replace("{card_size}", dims(cards[0].stem))
+            .replace("{card_count}", str(len(cards))))
     target = ROOT / "preview/preview.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(page)
