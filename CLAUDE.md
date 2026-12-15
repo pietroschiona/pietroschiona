@@ -4,8 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Cos'e' questo progetto
 
-Genera il README del profilo GitHub (`pietroschiona/pietroschiona`) dai dati dei quattro repo
-showcase: hero a glifi animato, striscia di parità/mediane, una card per repository. Nessun numero
+Genera il README del profilo GitHub (`pietroschiona/pietroschiona`) dai dati dei quattro repo showcase (hero a glifi animato, striscia di parita/mediane, una card per repository) piu una sezione statica "Other public projects" con MetaOpenCoach, trading_alpha_tennis e acid-synth.
 è scritto a mano: tutto viene da `bench/PUBLIC.json` e `EXPECTED_CASES` in `verify.sh` dei repo
 sorgente. Questo repo contiene il generatore, non il profilo pubblicato.
 
@@ -50,12 +49,12 @@ CHROME=$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
 Il deploy sul profilo (repo `pietroschiona/pietroschiona`, Action di rigenerazione, release)
 non è ancora fatto: vedi *Stato*.
 
-## Stato al 2026-12-10
+## Stato al 2026-12-15
 
 - Generatore e anteprima pronti; review avversariale Codex: APPROVED in 3 round
   (`.adversarial-review/wrrs-pptb-oppa/`). `--check` verde, geometria SVG verificata in Chrome
   headless (nessun testo fuori dal viewBox o sovrapposto).
-- README del profilo **non pushato**; repo `pietroschiona/pietroschiona` non creato.
+- Repo pubblico `pietroschiona/pietroschiona` creato e pushato su `main`; `--check` verde. La sezione "Other public projects" elenca MetaOpenCoach, trading_alpha_tennis e acid-synth.
 - Release `v1.0.0` dei quattro showcase: script pronto, tag non creati (denied dal classificatore).
 - Action oraria che rigenera i grafici: non scritta.
 
