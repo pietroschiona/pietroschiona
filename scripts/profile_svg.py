@@ -229,6 +229,12 @@ Independent Go ports of production libraries, verified byte-for-byte against the
 <img src="assets/proof.svg?v={version(svgs["proof"])}" width="1200" alt="Case count and median speedup for the four ports">
 
 {cards}
+
+## Other public projects
+
+- [MetaOpenCoach](https://github.com/pietroschiona/MetaOpenCoach) — turns a methodology document into a local-first coaching web app (Python builder, Node.js/Express template, encrypted local database). README in English and Italian.
+- [trading_alpha_tennis](https://github.com/pietroschiona/trading_alpha_tennis) — Siamese + XGBoost ATP match model, published with an honest negative walk-forward result.
+- [acid-synth](https://github.com/pietroschiona/acid-synth) — acid synthesizer: pure-C DSP kernel, C++ VST3 wrapper and standalone builds, 31 unit tests.
 """
 
 
